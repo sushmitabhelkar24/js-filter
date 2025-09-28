@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter</title>
+    <style>
+        *{margin: 0;
+          padding: 0;
+          background-color: rgb(231, 229, 225);
+          height:fit-content;
+        }
+        h1{
+            text-align: center;
+            font-size: 30px;
+            padding-top: 40px;
+            font-weight: 700;
+        }
+        .search{
+            display: block;
+            margin: 30px auto;
+            height: 30px;
+            width: 500px;
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 18px;
+            font-size: 15px;
+            font-weight: 300;
+        }
+        #cards{
+            height: 50px;
+            width:1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            margin-left: 150px;
+            margin-bottom: 20px;
+            
+        }
+        .profile{
+            height: 60px;
+            width: 60px;
+            border: 0.5px solid black;
+            border-radius: 50%;
+            margin-right: 40px;
+        }
+        .icon{
+            height: 30px;
+            width: 30px;    
+
+        }
+        .meet-card{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-around;
+            height: 60px;
+            width: 1000px;
+            padding: 5px;
+            border-radius: 20px;
+            border: 0.5px solid black;
+        }
+        .pro-name{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+        .name{
+            font-size: 20px;
+    
+        }
+    </style>
+</head>
+<body>
+    <h1>Virtual Meet</h1>
+    <input type="text" placeholder="Search" class="search" id="search-input" onkeyup="loadSearch()"/>
+    <div id="cards"></div>
+
+    <script>
+        const profiles=[
+            {
+                image:"./images/modi.jpg",
+                name:"narendra modi",
+                icon:"./images/microphone.png"
+            },
+             {
+                image:"./images/nirmala.jpg",
+                name:"nirmala sitaraman",
+                icon:"./images/microphone.png"
+            },
+              {
+                image:"./images/nitin.jpg",
+                name:"nitin gadkari",
+                icon:"./images/microphone.png"
+            },
+              {
+                image:"./images/president.jpg",
+                name:"droupadi murmu",
+                icon:"./images/microphone.png"
+            },
+              {
+                image:"./images/mamta.jpg",
+                name:"mamta banerjee",
+                icon:"./images/microphone.png"
+            },
+             {
+                image:"./images/rahul.jpg ",
+                name:"rahul gandhi",
+                icon:"./images/microphone.png"
+            },
+              {
+                image:"./images/rekha.webp",
+                name:"rekha gupta",
+                icon:"./images/microphone.png"
+            },
+             {
+                image:"./images/shah.jpg ",
+                name:"amit shah",
+                icon:"./images/microphone.png"
+            },
+              {
+                image:"./images/sidha.jpg",
+                name:"siddaramaiah",
+                icon:"./images/microphone.png"
+            }, 
+             {
+                image:"./images/rajnath.jpg",
+                name:" rajnath singh",
+                icon:"./images/microphone.png"
+            },   
+        ]
+       
+        
+        function loadSearch(){
+        const search=document.getElementById("search-input");
+        const searchElement=search.value.toLowerCase();
+        const filteredProfiles=profiles.filter(profile =>
+            profile.name.toLowerCase().includes(searchElement)
+        );
+    
+        renderProfiles(filteredProfiles);
+        }
+
+        const profileContainer=document.getElementById("cards");
+        function renderProfiles(profileList){
+           profileContainer.innerHTML=" ";
+           profileList.forEach((profile)=>{
+            profileContainer.innerHTML += `<div id="cards">
+                 <div class="meet-card">
+                 <div class="pro-name">
+                <img src="${profile.image}" alt="${profile.name}" class="profile"/>
+                <p class="name"><b>${profile.name}</b></p>
+               </div>
+            <img src="${profile.icon}" alt="icon" class="icon"/>
+             </div>
+                </div>`;
+           });
+        }
+        renderProfiles(profiles);
+
+         </script>
+    
+</body>
+</html>
